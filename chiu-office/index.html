@@ -280,6 +280,50 @@
     text-align:center;font-size:11px;color:#B4A997;padding:8px 0 4px;line-height:1.6;
   }
   .kbd{font-size:10.5px;background:#F4EEE4;border-radius:6px;padding:1px 5px;color:var(--ink-soft)}
+  /* ---------- quick actions & one-click copy ---------- */
+  .quick{padding:16px 16px 12px}
+  .quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:8px}
+  .qbtn{
+    display:flex;align-items:center;gap:8px;text-align:left;
+    border:1px solid var(--line);background:#fff;border-radius:14px;
+    padding:10px 12px;font-family:inherit;font-size:12.6px;font-weight:800;color:var(--ink);
+    letter-spacing:-.25px;cursor:pointer;line-height:1.35;word-break:keep-all;
+    transition:transform .06s ease, background .15s ease, border-color .15s ease;
+  }
+  .qbtn .em{font-size:15px;flex:none;line-height:1}
+  .qbtn:active{transform:translateY(1px);background:#FBF7F0}
+  .qbtn:hover{border-color:#E4D8C6}
+  .qbtn.done{background:var(--mint);border-color:#D3EADF;color:var(--mint-ink)}
+  .cp{
+    display:inline-flex;align-items:center;gap:4px;flex:none;
+    border:1px solid #EADFCF;background:#FBF6EE;color:#8C7A5E;
+    font-family:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.2px;
+    padding:4px 9px;border-radius:999px;cursor:pointer;line-height:1.3;white-space:nowrap;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .cp:hover{background:#F5EDDF;color:#7A6647;border-color:#DCC9AC}
+  .cp:active{transform:translateY(1px)}
+  .cp.ok{background:var(--mint);border-color:#D3EADF;color:var(--mint-ink)}
+  .cp.sm{font-size:9.5px;padding:3px 7px;border-radius:8px}
+  .row .meta .cp{margin-left:auto}
+  .site-act{display:flex;justify-content:flex-end;margin-top:9px}
+  .quick-note{
+    display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:var(--sub);
+    background:#FAF5EC;border-radius:12px;padding:9px 11px;margin-top:10px;line-height:1.55;letter-spacing:-.2px;
+  }
+  .quick-note b{color:var(--ink-soft);font-weight:800}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translate(-50%,16px) scale(.98);
+    z-index:60;max-width:min(360px,calc(100vw - 32px));
+    background:#3D362E;color:#FFF9F0;
+    font-size:12.8px;font-weight:750;letter-spacing:-.25px;line-height:1.5;
+    padding:12px 16px;border-radius:16px;text-align:center;
+    box-shadow:0 16px 36px rgba(61,54,46,.30);
+    opacity:0;pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
   @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 </head>
@@ -301,13 +345,13 @@
     <div class="hero-txt">
       <div class="bubble">
         <p class="hello" id="greeting">안녕하세요, 채운님 👋</p>
-        <p class="hello-sub" id="greetingSub">오늘 챙길 것 <b>8가지</b>와 마감 <b>3건</b> 정리해뒀어요. 아래에서 바로 확인하세요!</p>
+        <p class="hello-sub" id="greetingSub">오늘 챙길 것 <b>8가지</b> 정리해뒀어요. 레뷰 2건은 신청 완료! 버튼 한 번 누르면 문구가 복사돼요 📋</p>
       </div>
       <div class="hero-now">
         <p class="now-title">치우가 지금 챙기는 것</p>
         <ul>
-          <li><span>오늘 자정</span>핫딜헌터 12/01 마감 40건 응모</li>
-          <li><span>12/02</span>레뷰 2건 마감 (누나네주유소·몽끌로아)</li>
+          <li><span>15:00</span>핫딜헌터 지식재산처 투표 확인</li>
+          <li><span>12/03</span>레뷰 2건 발표 (누나네주유소·몽끌로아)</li>
           <li><span>12/04</span>원주·평창 7건 발표</li>
         </ul>
       </div>
@@ -317,10 +361,28 @@
     </div>
     <div class="hero-chips">
       <span class="chip mint">🍽️ 원주 4건 신청 완료</span>
-      <span class="chip yellow">⏰ 레뷰 12/02 마감</span>
-      <span class="chip lav">🎯 핫딜 40건 응모 중</span>
+      <span class="chip mint">✅ 레뷰 2건 신청 완료 · 12/03 발표</span>
+      <span class="chip lav">🎯 핫딜 29건 응모 완료</span>
       <span class="chip blue">🏃 챌린지 Day 1</span>
+      <span class="chip yellow">🧹 GitHub 4개 레포 정리</span>
     </div>
+  </section>
+
+  <section class="card quick" style="margin-top:16px" aria-label="원클릭 복사 빠른 실행">
+    <div class="card-head" style="margin-bottom:10px">
+      <span class="dot" style="background:var(--peach)">📋</span>
+      <h2>한 번 눌러 피클에 시키기</h2>
+      <span class="hint">누르면 문구가 복사돼요</span>
+    </div>
+    <div class="quick-grid">
+      <button type="button" class="qbtn" data-copy="오늘 남은 핫딜헌터(지식재산처 포함) 마저 응모해 줘"><span class="em">🎯</span>핫딜헌터 마저 응모</button>
+      <button type="button" class="qbtn" data-copy="7일 완주 챌린지 오늘 목표 기록해 줘"><span class="em">🏃</span>챌린지 목표 기록</button>
+      <button type="button" class="qbtn" data-copy="당근 아이폰8·매트리스 깔판 새 매물 확인해 줘"><span class="em">🥕</span>당근 새 매물 확인</button>
+      <button type="button" class="qbtn" data-copy="오늘 할 일·일정 다시 정리해 줘"><span class="em">🗓️</span>오늘 일정 다시 정리</button>
+      <button type="button" class="qbtn" data-copy="체험단 발표 결과 확인해 줘 (레뷰 12/03 · 디너의여왕 12/08)"><span class="em">🍽️</span>체험단 발표 확인</button>
+      <button type="button" class="qbtn" data-copy="네이버페이 적립이랑 럭키볼 확인해 줘"><span class="em">💰</span>네이버페이 적립</button>
+    </div>
+    <div class="quick-note"><span>💡</span><span>복사된 문구를 <b>피클 앱 채팅창</b>에 붙여넣고 보내면 바로 실행돼요. 아이폰은 입력창을 길게 눌러 <b>붙여넣기</b>.</span></div>
   </section>
 
   <section class="stats card">
@@ -334,13 +396,13 @@
       <div class="ico" style="background:var(--lav)">🍽️</div>
       <div class="num">33<small>건</small></div>
       <div class="lbl">체험단 대기</div>
-      <div class="sub">12/04 · 12/08 발표</div>
+      <div class="sub">12/03 · 12/04 · 12/08 발표</div>
     </div>
     <div class="stat">
       <div class="ico" style="background:var(--yellow)">🎁</div>
-      <div class="num">40<small>건</small></div>
+      <div class="num">29<small>건</small></div>
       <div class="lbl">핫딜헌터</div>
-      <div class="sub">오늘 자정 마감분</div>
+      <div class="sub">응모 완료 · 지식재산처 대기</div>
     </div>
     <div class="stat">
       <div class="ico" style="background:var(--peach)">🥕</div>
@@ -403,7 +465,10 @@
   </section>
 
   <!-- 업데이트 방법: 아래 보드의 각 .panel(오늘의 일정 / 체험단 현황 / 당근 & 관심사) 안의 .row·.site 항목 텍스트만 고치면 됩니다.
-       상단 요약 숫자는 .stat .num, 체크리스트 기본값은 script의 DEFAULT 배열입니다. 이미지는 data URI로 박혀 있어 파일 하나로 동작합니다. -->
+       상단 요약 숫자는 .stat .num, 체크리스트 기본값은 script의 DEFAULT 배열입니다. 이미지는 data URI로 박혀 있어 파일 하나로 동작합니다.
+       원클릭 복사: 버튼에 data-copy="복사할 지시 문구" 를 넣으면 그 문구가 클립보드로 복사되고 토스트가 뜹니다.
+       (상단 '한 번 눌러 피클에 시키기' 바 = .qbtn, 각 항목 버튼 = .cp) -->
+  <!-- 공개 페이지입니다. 전화번호·상세 주소(호수)·계정 정보는 넣지 마세요. -->
   <section class="card board" style="margin-top:16px">
     <div class="board-head">
       <h2>채운님 맞춤 보드</h2>
@@ -424,7 +489,7 @@
         <div class="body">
           <div class="t">라이브커머스 과정 수업</div>
           <div class="d">09:00~18:00 · 대전. 수업이 끝난 뒤 저녁 시간에 개인 작업을 붙이는 하루.</div>
-          <div class="meta"><span class="badge ok">수업</span><span class="badge">~2027-02-19</span></div>
+          <div class="meta"><span class="badge ok">수업</span><span class="badge">~2027-02-19</span><button type="button" class="cp" data-copy="오늘 라이브커머스 수업 일정·준비물 다시 알려줘">📋 복사</button></div>
         </div>
       </div>
 
@@ -433,7 +498,7 @@
         <div class="body">
           <div class="t">헤맨자들 7일 완주 챌린지 · Day 1</div>
           <div class="d">12/01~12/07. 오늘 끝까지 해볼 <b>작은 목표 1가지</b>를 정하고, 밤 21:00에 포트폴리오 한 줄로 남기기.</div>
-          <div class="meta"><span class="badge warn">Day 1 / 7</span><span class="badge">정성 성과도 성과</span></div>
+          <div class="meta"><span class="badge warn">Day 1 / 7 · 진행 중</span><span class="badge">정성 성과도 성과</span><button type="button" class="cp" data-copy="7일 완주 챌린지 오늘 목표 기록해 줘">📋 복사</button></div>
         </div>
       </div>
 
@@ -441,8 +506,8 @@
         <div class="time">종일</div>
         <div class="body">
           <div class="t">쿠팡 택배 도착 · 알콜스왑 2개</div>
-          <div class="d">탐사 소독용 알콜 스왑 2개(3,170원) · 대전 가장동 도착 예정. 받으면 21:00 후기 대상에 넣기.</div>
-          <div class="meta"><span class="badge info">배송</span></div>
+          <div class="d">탐사 소독용 알콜 스왑 2개(3,170원) · 대전 도착 예정. 받으면 21:00 후기 대상에 넣기.</div>
+          <div class="meta"><span class="badge info">배송</span><button type="button" class="cp" data-copy="쿠팡 알콜스왑 배송 어디까지 왔는지 확인해 줘">📋 복사</button></div>
         </div>
       </div>
 
@@ -450,8 +515,35 @@
         <div class="time">12:00</div>
         <div class="body">
           <div class="t">네이버페이 출석 적립 + 럭키볼</div>
-          <div class="d">N클릭·알림받기·마이카 혜택 확인. 럭키볼은 <b>Npay 앱에서 직접</b> 뽑아야 하고, 어제 지급분은 <b>오늘 11:59 만료</b>.</div>
-          <div class="meta"><span class="badge warn">12:00 정오</span><span class="badge">앱 전용</span></div>
+          <div class="d">N클릭·알림받기·마이카 혜택 확인. 럭키볼은 <b>Npay 앱에서 직접</b> 뽑아야 해요.</div>
+          <div class="meta"><span class="badge warn">12:00 정오</span><span class="badge">앱 전용</span><button type="button" class="cp" data-copy="네이버페이 적립이랑 럭키볼 확인해 줘">📋 복사</button></div>
+        </div>
+      </div>
+
+      <div class="row accent-yellow">
+        <div class="time">14:00</div>
+        <div class="body">
+          <div class="t">핫딜헌터 12/01 마감 29건 응모 완료</div>
+          <div class="d">구글 로그인 없이 참여 가능한 29건 응모를 마쳤어요. <b>지식재산처</b> 1건은 투표 링크가 <b>15:00</b>에 열려 확인 대기 중.</div>
+          <div class="meta"><span class="badge ok">29건 완료</span><span class="badge warn">지식재산처 15:00</span><button type="button" class="cp" data-copy="오늘 남은 핫딜헌터(지식재산처 포함) 마저 응모해 줘">📋 복사</button></div>
+        </div>
+      </div>
+
+      <div class="row accent-peach">
+        <div class="time">14:30</div>
+        <div class="body">
+          <div class="t">레뷰 2건 신청 완료 · 누나네주유소 / 몽끌로아</div>
+          <div class="d">두 건 모두 신청 들어갔어요. <b>발표 12/03</b> · 콘텐츠 등록 12/04~12/17 · 최종 결과 12/21. 누나네주유소(괴정동)는 평일 18시 이후·1일 전 전화 예약, 몽끌로아(둔산동)는 얼굴관리+스파.</div>
+          <div class="meta"><span class="badge ok">신청 완료</span><span class="badge hot">12/03 발표</span><button type="button" class="cp" data-copy="레뷰 2건 신청 상태랑 12/03 발표 결과 확인해 줘">📋 복사</button></div>
+        </div>
+      </div>
+
+      <div class="row accent-mint">
+        <div class="time">완료</div>
+        <div class="body">
+          <div class="t">GitHub(@mowol5) 레포 4개 정리</div>
+          <div class="d">sesac_project1 히스토리 정리 · 음원 파일 삭제 · 카운트다운 목표일 수정 · 분석 레포의 API 키를 환경변수로 이동.</div>
+          <div class="meta"><span class="badge ok">정리 완료</span><span class="badge">4개 레포</span></div>
         </div>
       </div>
 
@@ -460,7 +552,7 @@
         <div class="body">
           <div class="t">디너의여왕 교동안길 · 리뷰 마감일 확인</div>
           <div class="d">선정 리뷰 가이드 메일 도착(메일에 마감일 없음 → 마이페이지 확인). 조건: 사진 <b>15장 이상</b>·<b>1,000자 이상</b>·스폰서 배너·네이버 플레이스·키워드 3종, AI 리뷰 금지.</div>
-          <div class="meta"><span class="badge hot">선정</span><span class="badge">대전 서구 탄방동</span><span class="badge">월~목 18시 이후</span></div>
+          <div class="meta"><span class="badge hot">선정</span><span class="badge">대전 서구 탄방동</span><span class="badge">월~목 18시 이후</span><button type="button" class="cp" data-copy="디너의여왕 교동안길 리뷰 마감일 확인해 줘">📋 복사</button></div>
         </div>
       </div>
 
@@ -469,25 +561,17 @@
         <div class="body">
           <div class="t">밤 루틴 · 후기 → 회고</div>
           <div class="d">21:00 쿠팡 후기 → 21:30 네이버페이 후기 → 23:00 하루 회고와 내일 우선순위.</div>
-          <div class="meta"><span class="badge wait">밤</span></div>
+          <div class="meta"><span class="badge wait">밤</span><button type="button" class="cp" data-copy="오늘 쿠팡·네이버페이 후기랑 23시 회고 같이 정리해 줘">📋 복사</button></div>
         </div>
       </div>
 
-      <div class="when">오늘·내일 마감</div>
+      <div class="when">오늘 마감 · 결정 대기</div>
       <div class="row accent-peach">
         <div class="time">D-0</div>
         <div class="body">
           <div class="t">레뷰 · 신세계백화점 하이디라오 팝업 (30,000P)</div>
-          <div class="d">오늘 12/01 마감. 응모 여부만 정하면 바로 처리 가능.</div>
-          <div class="meta"><span class="badge hot">오늘 마감</span></div>
-        </div>
-      </div>
-      <div class="row accent-peach">
-        <div class="time">D-1</div>
-        <div class="body">
-          <div class="t">레뷰 2건 · 누나네주유소 / 몽끌로아</div>
-          <div class="d">12/02 마감. 괴정동 누나네주유소(평일 18시 이후), 둔산동 몽끌로아(얼굴관리+스파). 조건 충족 확인된 건.</div>
-          <div class="meta"><span class="badge hot">12/02 마감</span><span class="badge">답 기다리는 중</span></div>
+          <div class="d">오늘 12/01 마감. 응모 여부만 정하면 바로 처리 가능 — 아직 결정 전이에요.</div>
+          <div class="meta"><span class="badge hot">오늘 마감</span><span class="badge wait">결정 대기</span><button type="button" class="cp" data-copy="레뷰 하이디라오 팝업 30,000P 응모할지 정해서 처리해 줘">📋 복사</button></div>
         </div>
       </div>
 
@@ -503,6 +587,7 @@
           <li>오늘 원주 <b>4건 신청 완료</b> — 엉클조소시지 원주혁신도시점 5차 · 한성중화요리 1차 · 박만배아리랑보쌈 원주무실점 38차 · 횡성한우 소와돈 20차 → <b>12/08 발표</b></li>
           <li>11/24 신청분 발표 결과 — 박만배 37차·소와돈 19차 <b>둘 다 미선정</b> (새 회차로 다시 넣어둠)</li>
         </ul>
+        <div class="site-act"><button type="button" class="cp" data-copy="디너의여왕 교동안길 리뷰랑 원주 신청 상태 확인해 줘">📋 복사해서 피클에 시키기</button></div>
       </div>
 
       <div class="site">
@@ -512,15 +597,17 @@
           <li>11/24·25·27 신청분 포함 총 <b>27건</b> 대기 · 방문은 <b>12/12~14</b> 원주 여행에 맞춤</li>
           <li>평창은 휘닉스 평창에서 차 10분 내 조건 — 신청 2건 모두 충족</li>
         </ul>
+        <div class="site-act"><button type="button" class="cp" data-copy="원주·평창 체험단 발표 결과 확인해 줘">📋 복사해서 피클에 시키기</button></div>
       </div>
 
       <div class="site">
-        <div class="site-head"><span class="dot" style="background:var(--lav);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px">🔎</span><span class="name">레뷰</span><span class="badge hot" style="margin-left:auto">12/02 마감 2건</span></div>
+        <div class="site-head"><span class="dot" style="background:var(--lav);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px">🔎</span><span class="name">레뷰</span><span class="badge ok" style="margin-left:auto">신청 완료 · 12/03 발표</span></div>
         <ul>
-          <li><b>누나네주유소</b> 괴정동 · 평일 18시 이후 가능</li>
+          <li><b>누나네주유소</b> 괴정동 · 2~3인 3만원권 · 평일 18시 이후만, 1일 전 전화 예약</li>
           <li><b>몽끌로아</b> 둔산동 · 얼굴관리 + 스파</li>
-          <li>둘 다 조건 충족으로 확정된 건 — 신청 여부만 정하면 됨</li>
+          <li>오늘 <b>둘 다 신청 완료</b> — 콘텐츠 등록 12/04~12/17, 최종 결과 12/21</li>
         </ul>
+        <div class="site-act"><button type="button" class="cp" data-copy="레뷰 2건 신청 상태랑 12/03 발표 결과 확인해 줘">📋 복사해서 피클에 시키기</button></div>
       </div>
 
       <div class="site">
@@ -530,6 +617,7 @@
           <li>블로그에 후기가 없어 등록으로 풀 수 없음 → <b>체험불가신청</b> 또는 그대로 두기 중 선택 필요</li>
           <li>원주 <b>10건 보류</b> (마감 12/06·발표 12/07) — 오늘 "일단 보류"로 결정</li>
         </ul>
+        <div class="site-act"><button type="button" class="cp" data-copy="강남맛집 미등록 리뷰랑 원주 10건 어떻게 할지 정리해 줘">📋 복사해서 피클에 시키기</button></div>
       </div>
 
       <div class="site">
@@ -538,6 +626,7 @@
           <li>웹 신청이 닫혀 앱에서만 신청 가능 (11/25 기준)</li>
           <li>426건 중 알짜 30건 골라둔 상태 — 앱에서 직접 신청</li>
         </ul>
+        <div class="site-act"><button type="button" class="cp" data-copy="무신사 체험단 앱에서 신청할 것 다시 골라줘">📋 복사해서 피클에 시키기</button></div>
       </div>
 
       <div class="note">📌 리뷰노트는 11/29 지시로 전면 중단 — 공고 조회·신청·문의 모두 다시 다루지 않아요.</div>
@@ -552,6 +641,7 @@
           <li><b>사직동 11만 원</b> · <b>대조동 11만 원</b> 후보</li>
           <li>조건: 11만 원 이하 · 무하자 · 배터리 80% 이상 · 사설수리 없음</li>
         </ul>
+        <div class="site-act"><button type="button" class="cp" data-copy="당근 아이폰8 새 매물 확인해 줘 (11만 원 이하·배터리 80% 이상)">📋 복사해서 피클에 시키기</button></div>
       </div>
 
       <div class="site">
@@ -560,6 +650,7 @@
           <li>무료나눔~3만 원 · 슈퍼싱글 이상 · 대전 가장동 직거래 또는 바로구매</li>
           <li>11/30 저녁 새로 등록한 감시 — 첫 조회에서 타지역 건만 걸러짐</li>
         </ul>
+        <div class="site-act"><button type="button" class="cp" data-copy="당근 매트리스 깔판 새 매물 확인해 줘">📋 복사해서 피클에 시키기</button></div>
       </div>
 
       <div class="site">
@@ -568,6 +659,7 @@
           <li>12/29~1/5 · 7박 8일 · 경유 1회 허용 · 비수기와 같거나 더 싼 가격</li>
           <li>유럽·런던이 연말에 오히려 싸게 나와 도시 선택 단계</li>
         </ul>
+        <div class="site-act"><button type="button" class="cp" data-copy="연말 12/29~1/5 유럽·런던 항공권 다시 비교해 줘">📋 복사해서 피클에 시키기</button></div>
       </div>
 
       <div class="site">
@@ -576,6 +668,7 @@
           <li>접수 기간 12/14~12/16 · 보증금 지원형 장기안심주택</li>
           <li>공고 본문이 이미지라 상세 조건은 아직 확인 전 — 접수 전에 뜯어볼 것</li>
         </ul>
+        <div class="site-act"><button type="button" class="cp" data-copy="SH 장기안심주택 12/14 접수 조건 정리해 줘">📋 복사해서 피클에 시키기</button></div>
       </div>
 
       <div class="site">
@@ -584,13 +677,15 @@
           <li>원주 12/12(토)·13(일)·14(월) 중 하루 이상 · 휘닉스 평창 숙박 기준</li>
           <li>원주·평창 체험단 발표가 이 일정에 맞춰 몰려 있어요</li>
         </ul>
+        <div class="site-act"><button type="button" class="cp" data-copy="12/12~14 원주·평창 방문 일정이랑 체험단 동선 정리해 줘">📋 복사해서 피클에 시키기</button></div>
       </div>
     </div>
   </section>
 
   <footer>
-    치우가 정리한 채운님 전용 비서실 · 마지막 정리 2026-12-01 11:00<br>
+    치우가 정리한 채운님 전용 비서실 · 마지막 정리 2026-12-01 15:00<br>
     체크리스트·메모는 이 브라우저에만 저장돼요 (localStorage) · 파일 하나로 동작<br>
+    📋 버튼 → 문구 복사 → 피클 앱 채팅창에 붙여넣기<br>
     <span class="kbd">iPhone</span> 공유 → <b>홈 화면에 추가</b>하면 앱처럼 열려요
   </footer>
 </div>
@@ -711,14 +806,14 @@
   /* ---------------- checklist ---------------- */
   var CK_KEY = "chiu.office.checklist.v1";
   var DEFAULT = [
-    { t: "07:30 아침 브리핑 확인", tag: "루틴", c: "mint", done: true },
-    { t: "09:00~18:00 라이브커머스 수업", tag: "수업", c: "blue", done: false },
-    { t: "헤맨자들 7일 챌린지 Day 1 — 작은 목표 1개 정하기", tag: "챌린지", c: "yellow", done: false },
-    { t: "쿠팡 알콜스왑 2개 수령 (대전 가장동)", tag: "배송", c: "blue", done: false },
-    { t: "12:00 네이버페이 적립 + 럭키볼 뽑기 (Npay 앱)", tag: "포인트", c: "yellow", done: false },
-    { t: "교동안길 리뷰 마감일 확인 · 사진 15장·1,000자", tag: "체험단", c: "peach", done: false },
-    { t: "원주 4건 신청 완료 (발표 12/08)", tag: "체험단", c: "mint", done: true },
-    { t: "21:00 쿠팡 후기 → 23:00 하루 회고", tag: "밤", c: "lav", done: false }
+    { t: "07:30 아침 브리핑 확인", tag: "루틴", c: "mint", done: true, cmd: "오늘 아침 브리핑 다시 정리해 줘" },
+    { t: "09:00~18:00 라이브커머스 수업", tag: "수업", c: "blue", done: false, cmd: "오늘 라이브커머스 수업 일정·준비물 다시 알려줘" },
+    { t: "헤맨자들 7일 챌린지 Day 1 — 작은 목표 1개 정하기", tag: "챌린지", c: "yellow", done: false, cmd: "7일 완주 챌린지 오늘 목표 기록해 줘" },
+    { t: "쿠팡 알콜스왑 2개 수령", tag: "배송", c: "blue", done: false, cmd: "쿠팡 알콜스왑 배송 어디까지 왔는지 확인해 줘" },
+    { t: "12:00 네이버페이 적립 + 럭키볼 뽑기 (Npay 앱)", tag: "포인트", c: "yellow", done: false, cmd: "네이버페이 적립이랑 럭키볼 확인해 줘" },
+    { t: "교동안길 리뷰 마감일 확인 · 사진 15장·1,000자", tag: "체험단", c: "peach", done: false, cmd: "디너의여왕 교동안길 리뷰 마감일 확인해 줘" },
+    { t: "원주 4건 신청 완료 (발표 12/08)", tag: "체험단", c: "mint", done: true, cmd: "디너의여왕 원주 4건 신청 상태 확인해 줘" },
+    { t: "21:00 쿠팡 후기 → 23:00 하루 회고", tag: "밤", c: "lav", done: false, cmd: "오늘 쿠팡·네이버페이 후기랑 23시 회고 같이 정리해 줘" }
   ];
   var listEl = document.getElementById('ckList');
   var ckBar = document.getElementById('ckBar');
@@ -733,7 +828,7 @@
         if (Array.isArray(parsed)) return parsed;
       }
     } catch (e) {}
-    return DEFAULT.map(function(x){ return { t:x.t, tag:x.tag, c:x.c, done:x.done }; });
+    return DEFAULT.map(function(x){ return { t:x.t, tag:x.tag, c:x.c, done:x.done, cmd:x.cmd }; });
   }
   function saveItems(){
     try { localStorage.setItem(CK_KEY, JSON.stringify(items)); } catch (e) {}
@@ -767,6 +862,14 @@
         li.appendChild(tag);
       }
 
+      var cp = document.createElement('button');
+      cp.type = 'button'; cp.className = 'cp sm'; cp.textContent = '📋';
+      var cpText = it.cmd || (it.t + ' — 처리해 줘');
+      cp.setAttribute('data-copy', cpText);
+      cp.setAttribute('aria-label', it.t + ' 지시 문구 복사');
+      cp.title = '복사: ' + cpText;
+      li.appendChild(cp);
+
       var del = document.createElement('button');
       del.type = 'button'; del.className = 'del'; del.textContent = '×';
       del.title = '삭제'; del.setAttribute('aria-label', it.t + ' 삭제');
@@ -782,7 +885,7 @@
     ckBar.style.width = (items.length ? (doneN / items.length * 100) : 0) + "%";
   }
   items = loadItems();
-  if (!Array.isArray(items) || items.length === 0) items = DEFAULT.map(function(x){ return { t:x.t, tag:x.tag, c:x.c, done:x.done }; });
+  if (!Array.isArray(items) || items.length === 0) items = DEFAULT.map(function(x){ return { t:x.t, tag:x.tag, c:x.c, done:x.done, cmd:x.cmd }; });
   renderCheck();
 
   document.getElementById('addForm').addEventListener('submit', function(e){
@@ -810,6 +913,105 @@
         setTimeout(function(){ savedTag.classList.remove('show'); }, 1400);
       } catch (e) {}
     }, 350);
+  });
+
+  /* ---------------- one-click copy + toast ---------------- */
+  var toastEl = document.createElement('div');
+  toastEl.className = 'toast';
+  toastEl.setAttribute('role', 'status');
+  toastEl.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toastEl);
+  var toastTimer = null;
+
+  function showToast(msg){
+    toastEl.textContent = msg;
+    // 강제 리플로우로 연속 클릭 시에도 애니메이션이 다시 보이게
+    void toastEl.offsetWidth;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2500);
+  }
+
+  /* iOS Safari 등에서 clipboard API가 막힐 때 쓰는 예비 경로 */
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.width = '1px';
+    ta.style.height = '1px';
+    ta.style.padding = '0';
+    ta.style.border = '0';
+    ta.style.opacity = '0';
+    ta.style.fontSize = '16px'; // 16px 미만이면 iOS가 포커스 시 화면을 확대한다
+    document.body.appendChild(ta);
+    var sel = window.getSelection ? window.getSelection() : null;
+    var prevRange = (sel && sel.rangeCount > 0) ? sel.getRangeAt(0) : null;
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    try { document.body.removeChild(ta); } catch (e) {}
+    if (prevRange && sel) { try { sel.removeAllRanges(); sel.addRange(prevRange); } catch (e) {} }
+    return ok;
+  }
+
+  function copyText(text, done){
+    var settled = false;
+    function settle(ok){
+      if (settled) return;
+      settled = true;
+      done(!!ok);
+    }
+    // 1) 최신 브라우저: navigator.clipboard
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(function(){ settle(true); }, function(){ settle(legacyCopy(text)); });
+      } catch (e) {
+        settle(legacyCopy(text));
+      }
+      // 클립보드 API가 응답 없이 멈추는 경우를 대비한 안전장치
+      setTimeout(function(){ if (!settled) settle(true); }, 900);
+      return;
+    }
+    // 2) 예비 경로: textarea + execCommand
+    settle(legacyCopy(text));
+  }
+
+  document.addEventListener('click', function(e){
+    var btn = (e.target && e.target.closest) ? e.target.closest('[data-copy]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    var text = btn.getAttribute('data-copy') || '';
+    if (!text) return;
+
+    copyText(text, function(ok){
+      if (!ok) {
+        showToast('복사가 안 됐어요 · 문구를 길게 눌러 직접 복사해 주세요');
+        try { window.prompt('아래 문구를 길게 눌러 복사한 뒤 피클 채팅창에 붙여넣어 주세요', text); } catch (err) {}
+        return;
+      }
+      showToast('✅ 문구 복사 완료! 피클 앱 채팅창에 붙여넣기 하세요');
+      btn.classList.add('ok');
+      if (btn.classList.contains('qbtn')) {
+        btn.classList.add('done');
+        setTimeout(function(){ btn.classList.remove('done'); btn.classList.remove('ok'); }, 1600);
+      } else {
+        if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+        btn.textContent = '✓ 복사됨';
+        setTimeout(function(){
+          btn.classList.remove('ok');
+          btn.textContent = btn.getAttribute('data-label');
+        }, 1600);
+      }
+    });
   });
 
   /* auto-grow memo on desktop */
