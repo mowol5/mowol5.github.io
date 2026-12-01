@@ -324,6 +324,21 @@
     transition:opacity .2s ease, transform .2s ease;
   }
   .toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+  /* ---------- mobile tightening ---------- */
+  @media(max-width:560px){
+    .quick .card-head .hint{display:none}
+    .quick .card-head h2{font-size:14px}
+    ul.check li{
+      display:grid;grid-template-columns:21px 1fr auto;
+      grid-template-areas:"tick txt del" ". meta meta";
+      align-items:start;column-gap:10px;row-gap:5px;
+    }
+    .tick{grid-area:tick}
+    .item-txt{grid-area:txt}
+    .del{grid-area:del;padding:0 4px}
+    .tag{grid-area:meta;justify-self:start;align-self:center}
+    .cp.sm{grid-area:meta;justify-self:end}
+  }
   @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 </head>
